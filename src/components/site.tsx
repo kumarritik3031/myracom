@@ -26,6 +26,7 @@ const nav = [
   { to: "/pricing", label: "Pricing" },
   { to: "/download", label: "Download" },
   { to: "/contact", label: "Contact" },
+  { to: "/dashboard", label: "Dashboard" },
 ] as const;
 
 export function Header() {

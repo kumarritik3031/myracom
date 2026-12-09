@@ -1,0 +1,100 @@
+import { Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+
+export const BRAND = "VoxaLabs";
+export const PRODUCTS = [
+  { id: "nova-windows", name: "Nova", platform: "Windows", req: "Windows 10/11", price: 899 },
+  { id: "echo-android", name: "Echo", platform: "Android", req: "Android 8.0+", price: 999 },
+] as const;
+
+export function meta(title: string, description: string) {
+  const t = `${title} — ${BRAND}`;
+  return {
+    meta: [
+      { title: t },
+      { name: "description", content: description },
+      { property: "og:title", content: t },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  };
+}
+
+const nav = [
+  { to: "/features", label: "Features" },
+  { to: "/pricing", label: "Pricing" },
+  { to: "/download", label: "Download" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
+export function Header() {
+  return (
+    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
+        <Link to="/" className="flex items-center gap-2 text-lg font-bold">
+          <span className="size-7 rounded-full bg-gradient-brand shadow-glow" />
+          {BRAND}
+        </Link>
+        <nav className="flex items-center gap-1 overflow-x-auto text-sm">
+          {nav.map((n) => (
+            <Link key={n.to} to={n.to} className="rounded-md px-3 py-2 text-muted-foreground hover:text-foreground" activeProps={{ className: "text-foreground" }}>
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="mt-24 border-t border-border">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 text-sm text-muted-foreground sm:flex-row sm:justify-between">
+        <p>© {BRAND}. AI assistants for your PC and phone.</p>
+        <div className="flex gap-4">
+          {nav.map((n) => <Link key={n.to} to={n.to} className="hover:text-foreground">{n.label}</Link>)}
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export function Section({ eyebrow, title, sub, children }: { eyebrow?: string; title: string; sub?: string; children?: ReactNode }) {
+  return (
+    <section className="mx-auto max-w-6xl px-5 pt-20">
+      {eyebrow && <p className="text-sm font-semibold uppercase tracking-widest text-primary">{eyebrow}</p>}
+      <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{title}</h2>
+      {sub && <p className="mt-3 max-w-2xl text-muted-foreground">{sub}</p>}
+      <div className="mt-10">{children}</div>
+    </section>
+  );
+}
+
+export const btn = "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition";
+export const btnPrimary = `${btn} bg-gradient-brand text-primary-foreground shadow-glow hover:opacity-90`;
+export const btnGhost = `${btn} border border-border hover:bg-secondary`;
+
+export const FEATURES = [
+  { t: "Voice Control", d: "Talk naturally to your PC or phone and get answers in real time.", tag: "NEW" },
+  { t: "Calls by Voice", d: "Say who to call — Echo dials for you.", tag: "NEW" },
+  { t: "Task Automation", d: "Automate repetitive tasks and save hours of manual work." },
+  { t: "Reads Your Screen", d: "Ask about anything that's on the screen right now." },
+  { t: "App Launcher", d: "Open apps, websites and files with a single sentence." },
+  { t: "WhatsApp Messages", d: "Dictate and send messages hands-free." },
+  { t: "Bring Your AI", d: "Connect the AI models you like best." },
+  { t: "Custom Orb", d: "Style the assistant orb in your own colors." },
+  { t: "One-Time Payment", d: "Buy once, get lifetime updates — no subscription." },
+  { t: "Real Support", d: "Message us and get a reply from a real person." },
+];
+
+export function FeatureCard({ t, d, tag }: { t: string; d: string; tag?: string }) {
+  return (
+    <div className="rounded-2xl border border-border bg-card p-6 transition hover:border-primary/50">
+      {tag && <span className="rounded-full bg-accent/20 px-2 py-0.5 text-xs font-bold text-accent">{tag}</span>}
+      <h3 className="mt-3 text-lg font-semibold">{t}</h3>
+      <p className="mt-2 text-sm text-muted-foreground">{d}</p>
+    </div>
+  );
+}

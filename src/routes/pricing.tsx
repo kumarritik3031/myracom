@@ -1,0 +1,23 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { PRODUCTS, Section, btnPrimary, meta } from "../components/site";
+
+export const Route = createFileRoute("/pricing")({
+  head: () => meta("Pricing", "One-time price, lifetime updates. Nova ₹899, Echo ₹999."),
+  component: () => (
+    <Section eyebrow="Pricing" title="Pay once. Use forever." sub="No subscriptions. Every future version included.">
+      <div className="grid gap-6 md:grid-cols-2">
+        {PRODUCTS.map((p) => (
+          <div key={p.id} className="rounded-3xl border border-border bg-card p-8">
+            <p className="text-sm text-muted-foreground">{p.platform} · {p.req}</p>
+            <h3 className="mt-1 text-2xl font-bold">{p.name}</h3>
+            <p className="mt-4 text-5xl font-bold">₹{p.price}<span className="text-base font-normal text-muted-foreground"> one-time</span></p>
+            <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
+              {["Lifetime license", "All future updates", "Voice control & automation", "Real human support"].map((x) => <li key={x}>✓ {x}</li>)}
+            </ul>
+            <Link to="/contact" className={`${btnPrimary} mt-8 w-full`}>Buy {p.name}</Link>
+          </div>
+        ))}
+      </div>
+    </Section>
+  ),
+});

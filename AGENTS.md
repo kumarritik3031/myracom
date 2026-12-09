@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Orders/licenses live in public.orders; only server code (service role) creates or marks orders paid — users can only read their own rows, so license keys can't be forged.
+- Signed-in pages live under src/routes/_authenticated/ (client-only gate) — session is in browser storage.

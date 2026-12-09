@@ -14,7 +14,8 @@ export const Route = createFileRoute("/pricing")({
             <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
               {["Lifetime license", "All future updates", "Voice control & automation", "Real human support"].map((x) => <li key={x}>✓ {x}</li>)}
             </ul>
-            <Link to="/contact" className={`${btnPrimary} mt-8 w-full`}>Buy {p.name}</Link>
+            <button disabled className={`${btnPrimary} mt-8 w-full opacity-60`}>Buy {p.name}</button>
+            <p className="mt-2 text-center text-xs text-muted-foreground">Online payments are not set up yet — <Link to="/contact" className="underline">contact us</Link> to buy.</p>
           </div>
         ))}
       </div>

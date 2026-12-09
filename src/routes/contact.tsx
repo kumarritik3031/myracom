@@ -5,7 +5,7 @@ export const Route = createFileRoute("/contact")({
   head: () => meta("Contact", "Questions, payments or support — message us and get a real reply."),
   component: () => (
     <Section eyebrow="Contact" title="Talk to a real person" sub="Questions about buying, payments or setup? Email us and we'll reply quickly.">
-      <a href="mailto:support@myra.example" className={btnPrimary}>Email support</a>
+      <a href="mailto:mrhacker202601@gmail.com" className={btnPrimary}>Email support</a>
     </Section>
   ),
 });

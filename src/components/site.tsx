@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-export const BRAND = "VoxaLabs";
+export const BRAND = "MYRA";
 export const PRODUCTS = [
   { id: "nova-windows", name: "Nova", platform: "Windows", req: "Windows 10/11", price: 899 },
   { id: "echo-android", name: "Echo", platform: "Android", req: "Android 8.0+", price: 999 },

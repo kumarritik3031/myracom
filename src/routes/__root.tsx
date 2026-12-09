@@ -82,10 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "VoxaLabs — AI assistants for your PC and phone" },
+      { title: "MYRA — AI assistants for your PC and phone" },
       { name: "description", content: "Nova for Windows and Echo for Android: voice-controlled AI assistants." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "VoxaLabs — AI assistants for your PC and phone" },
+      { property: "og:title", content: "MYRA — AI assistants for your PC and phone" },
       { property: "og:description", content: "Nova for Windows and Echo for Android: voice-controlled AI assistants." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -1,9 +1,3 @@
-# Myracom
-
-https://codeninjavik.in/ , build this type website and all feature for this website
-
-This project was built with [Lovable](https://lovable.dev).
-
 **Live app**: https://myracom.lovable.app
 
 ## Build with Lovable

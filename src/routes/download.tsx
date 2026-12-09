@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PRODUCTS, Section, btnGhost, meta } from "../components/site";
 
 export const Route = createFileRoute("/download")({
-  head: () => meta("Download", "Download Nova for Windows and Echo for Android."),
+  head: () => meta("Download", "Download Nova for Windows and MYRA for Android."),
   component: () => (
     <Section eyebrow="Downloads" title="Get the apps" sub="Install the app, then activate it with your license key.">
       <div className="grid gap-6 md:grid-cols-2">

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 export const BRAND = "MYRA";
 export const PRODUCTS = [
   { id: "nova-windows", name: "Nova", platform: "Windows", req: "Windows 10/11", price: 899 },
-  { id: "echo-android", name: "Echo", platform: "Android", req: "Android 8.0+", price: 999 },
+  { id: "echo-android", name: "MYRA", platform: "Android", req: "Android 8.0+", price: 999 },
 ] as const;
 
 export function meta(title: string, description: string) {
@@ -78,7 +78,7 @@ export const btnGhost = `${btn} border border-border hover:bg-secondary`;
 
 export const FEATURES = [
   { t: "Voice Control", d: "Talk naturally to your PC or phone and get answers in real time.", tag: "NEW" },
-  { t: "Calls by Voice", d: "Say who to call — Echo dials for you.", tag: "NEW" },
+  { t: "Calls by Voice", d: "Say who to call — MYRA dials for you.", tag: "NEW" },
   { t: "Task Automation", d: "Automate repetitive tasks and save hours of manual work." },
   { t: "Reads Your Screen", d: "Ask about anything that's on the screen right now." },
   { t: "App Launcher", d: "Open apps, websites and files with a single sentence." },

@@ -2,12 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BRAND, FEATURES, FeatureCard, PRODUCTS, Section, btnGhost, btnPrimary, meta } from "../components/site";
 
 export const Route = createFileRoute("/")({
-  head: () => meta("AI assistants for your PC and phone", "Nova for Windows and Echo for Android. Voice control, automation and smart answers. Pay once, lifetime updates."),
+  head: () => meta("AI assistants for your PC and phone", "Nova for Windows and MYRA for Android. Voice control, automation and smart answers. Pay once, lifetime updates."),
   component: Index,
 });
 
 const FAQ = [
-  ["Which platforms are supported?", "Nova runs on Windows 10 and 11. Echo runs on Android 8.0 and newer."],
+  ["Which platforms are supported?", "Nova runs on Windows 10 and 11. MYRA runs on Android 8.0 and newer."],
   ["How do I pay?", "UPI, cards and netbanking through a secure checkout."],
   ["Where do I find my key after buying?", "It appears the moment payment succeeds, and it is also sent to your email."],
   ["What if my payment fails?", "No money is taken for failed payments. If you were charged, contact us and we'll sort it out."],
@@ -25,7 +25,7 @@ function Index() {
             <h1 className="mt-4 text-5xl font-bold leading-tight sm:text-6xl">
               <span className="text-gradient">{BRAND}</span>
             </h1>
-            <p className="mt-3 text-2xl font-semibold">Nova for Windows. Echo for Android.</p>
+            <p className="mt-3 text-2xl font-semibold">Nova for Windows. MYRA for Android.</p>
             <p className="mt-4 max-w-lg text-muted-foreground">Control your PC and phone with your voice, automate everyday tasks, and get smart answers instantly. Pay once — lifetime updates included.</p>
             <div className="mt-6 flex flex-wrap gap-2 text-xs">
               {["Voice Control", "Smart Automation", "Lifetime License"].map((x) => <span key={x} className="rounded-full border border-border px-3 py-1">{x}</span>)}
@@ -60,9 +60,9 @@ function Index() {
         <Link to="/features" className={`${btnGhost} mt-8`}>See all features</Link>
       </Section>
 
-      <Section eyebrow="Echo for Android" title="Your phone, voice-first" sub="Make calls, send WhatsApp messages, open apps and ask about what's on your screen — just by talking. Connect the AI models you like and style the orb your way.">
+      <Section eyebrow="MYRA for Android" title="Your phone, voice-first" sub="Make calls, send WhatsApp messages, open apps and ask about what's on your screen — just by talking. Connect the AI models you like and style the orb your way.">
         <div className="flex gap-3">
-          <Link to="/download" className={btnPrimary}>Get Echo</Link>
+          <Link to="/download" className={btnPrimary}>Get MYRA</Link>
           <Link to="/pricing" className={btnGhost}>See pricing</Link>
         </div>
       </Section>

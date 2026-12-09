@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PRODUCTS, Section, btnPrimary, meta } from "../components/site";
 
 export const Route = createFileRoute("/pricing")({
-  head: () => meta("Pricing", "One-time price, lifetime updates. Nova ₹899, Echo ₹999."),
+  head: () => meta("Pricing", "One-time price, lifetime updates. Nova ₹899, MYRA ₹999."),
   component: () => (
     <Section eyebrow="Pricing" title="Pay once. Use forever." sub="No subscriptions. Every future version included.">
       <div className="grid gap-6 md:grid-cols-2">

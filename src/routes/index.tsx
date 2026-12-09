@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Backdrop, Orb } from "../components/fx";
+import { Backdrop, Counter, CursorGlow, LiveDemo, Orb, Reveal } from "../components/fx";
 import { BRAND, FEATURES, FeatureCard, PRODUCTS, Section, btnGhost, btnPrimary, meta } from "../components/site";
 
 export const Route = createFileRoute("/")({
@@ -21,6 +21,7 @@ function Index() {
     <>
       <section className="relative isolate overflow-hidden pb-10">
         <Backdrop />
+        <CursorGlow />
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-16 lg:grid-cols-2 lg:pt-24">
           <div>
             <p className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium"><span className="size-2 animate-pulse rounded-full bg-primary" />AI assistants for your PC and phone</p>
@@ -43,14 +44,14 @@ function Index() {
               ))}
             </div>
             <div className="mt-8 flex gap-8">
-              {[["2,987+", "licenses sold"], ["4.8★", "user rating"], ["24h", "support reply"]].map(([n, l]) => (
-                <div key={l}><p className="text-2xl font-bold text-gradient">{n}</p><p className="text-xs text-muted-foreground">{l}</p></div>
+              {([[2987, "+", "licenses sold"], [10, "+", "voice features"], [24, "h", "support reply"]] as const).map(([n, suf, l]) => (
+                <div key={l}><p className="text-2xl font-bold text-gradient"><Counter to={n} suffix={suf} /></p><p className="text-xs text-muted-foreground">{l}</p></div>
               ))}
             </div>
           </div>
           <div className="flex flex-col items-center gap-8">
             <div className="animate-float"><Orb /></div>
-            <p className="glass rounded-2xl px-5 py-3 text-center italic shadow-glow">🎙️ “Open Chrome and search today's weather”</p>
+            <LiveDemo />
           </div>
         </div>
       </section>
@@ -70,13 +71,13 @@ function Index() {
       <Section eyebrow="How it works" title="Up and running in 3 steps">
         <div className="grid gap-4 md:grid-cols-3">
           {[["01", "Buy a license", "Pay once with UPI, card or netbanking."], ["02", "Install the app", "Download for Windows or Android."], ["03", "Just talk", "Activate with your key and start speaking."]].map(([n, t, d]) => (
-            <div key={n} className="glass rounded-2xl p-6"><p className="text-4xl font-bold text-gradient">{n}</p><p className="mt-4 font-semibold">{t}</p><p className="mt-1 text-sm text-muted-foreground">{d}</p></div>
+            <Reveal key={n} delay={Number(n) * 120}><div className="glass h-full rounded-2xl p-6"><p className="text-4xl font-bold text-gradient">{n}</p><p className="mt-4 font-semibold">{t}</p><p className="mt-1 text-sm text-muted-foreground">{d}</p></div></Reveal>
           ))}
         </div>
       </Section>
 
       <Section eyebrow={`Why ${BRAND}`} title="Built for getting things done" sub="A few highlights — see every feature of both apps on the features page.">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[...FEATURES.slice(0, 4), ...FEATURES.slice(8)].map((f) => <FeatureCard key={f.t} {...f} />)}</div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[...FEATURES.slice(0, 4), ...FEATURES.slice(8)].map((f, i) => <Reveal key={f.t} delay={i * 80}><FeatureCard {...f} /></Reveal>)}</div>
         <Link to="/features" className={`${btnGhost} mt-8`}>See all features</Link>
       </Section>
 

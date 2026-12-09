@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
 export const BRAND = "MYRA";
 export const PRODUCTS = [
@@ -26,8 +27,19 @@ const nav = [
   { to: "/pricing", label: "Pricing" },
   { to: "/download", label: "Download" },
   { to: "/contact", label: "Contact" },
-  { to: "/dashboard", label: "Dashboard" },
 ] as const;
+
+function AccountLink() {
+  const [signedIn, setSignedIn] = useState(false);
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => setSignedIn(!!data.session));
+    const { data } = supabase.auth.onAuthStateChange((_e, session) => setSignedIn(!!session));
+    return () => data.subscription.unsubscribe();
+  }, []);
+  return signedIn
+    ? <Link to="/dashboard" className="ml-2 shrink-0 rounded-full bg-gradient-brand px-4 py-2 text-sm font-semibold text-primary-foreground">Dashboard</Link>
+    : <Link to="/auth" className="ml-2 shrink-0 rounded-full border border-border px-4 py-2 text-sm font-semibold hover:bg-secondary">Sign in</Link>;
+}
 
 export function Header() {
   return (
@@ -43,6 +55,7 @@ export function Header() {
               {n.label}
             </Link>
           ))}
+          <AccountLink />
         </nav>
       </div>
     </header>

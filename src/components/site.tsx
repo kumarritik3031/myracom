@@ -31,7 +31,7 @@ const nav = [
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/60 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
         <Link to="/" className="flex items-center gap-2 text-lg font-bold">
           <span className="size-7 rounded-full bg-gradient-brand shadow-glow" />
@@ -92,9 +92,10 @@ export const FEATURES = [
 
 export function FeatureCard({ t, d, tag }: { t: string; d: string; tag?: string }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 transition hover:border-primary/50">
+    <div className="group glass rounded-2xl p-6 transition hover:-translate-y-1 hover:shadow-glow">
       {tag && <span className="rounded-full bg-accent/20 px-2 py-0.5 text-xs font-bold text-accent">{tag}</span>}
-      <h3 className="mt-3 text-lg font-semibold">{t}</h3>
+      <div className="mt-3 size-10 rounded-xl bg-gradient-brand opacity-80 transition group-hover:opacity-100" />
+      <h3 className="mt-4 text-lg font-semibold">{t}</h3>
       <p className="mt-2 text-sm text-muted-foreground">{d}</p>
     </div>
   );

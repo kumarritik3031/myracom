@@ -7,7 +7,7 @@ export const Route = createFileRoute("/pricing")({
     <Section eyebrow="Pricing" title="Pay once. Use forever." sub="No subscriptions. Every future version included.">
       <div className="grid gap-6 md:grid-cols-2">
         {PRODUCTS.map((p) => (
-          <div key={p.id} className="rounded-3xl border border-border bg-card p-8">
+          <div key={p.id} className="glass glow-border rounded-3xl p-8 transition hover:-translate-y-1 hover:shadow-glow">
             <p className="text-sm text-muted-foreground">{p.platform} · {p.req}</p>
             <h3 className="mt-1 text-2xl font-bold">{p.name}</h3>
             <p className="mt-4 text-5xl font-bold">₹{p.price}<span className="text-base font-normal text-muted-foreground"> one-time</span></p>

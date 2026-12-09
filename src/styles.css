@@ -116,3 +116,26 @@
 @utility shadow-glow { box-shadow: var(--shadow-glow); }
 @keyframes orb { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 @utility animate-orb { animation: orb 4s ease-in-out infinite; @media (prefers-reduced-motion: reduce) { animation: none; } }
+
+@utility bg-grid {
+  background-image: linear-gradient(color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+}
+@utility glass {
+  background: color-mix(in oklab, var(--card) 60%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+@utility glow-border {
+  position: relative;
+  &::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: var(--gradient-primary); mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; pointer-events: none; }
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@utility animate-spin-slow { animation: spin-slow 18s linear infinite; @media (prefers-reduced-motion: reduce) { animation: none; } }
+@keyframes float-y { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@utility animate-float { animation: float-y 6s ease-in-out infinite; @media (prefers-reduced-motion: reduce) { animation: none; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@utility animate-marquee { animation: marquee 30s linear infinite; @media (prefers-reduced-motion: reduce) { animation: none; } }
+@keyframes wave { 0%,100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+@utility animate-wave { animation: wave 1.2s ease-in-out infinite; transform-origin: center; @media (prefers-reduced-motion: reduce) { animation: none; } }

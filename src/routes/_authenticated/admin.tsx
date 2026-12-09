@@ -35,6 +35,7 @@ function Admin() {
     <section className="mx-auto max-w-6xl space-y-12 px-5 pt-16">
       <h1 className="text-3xl font-bold">Admin <span className="text-gradient">panel</span></h1>
       <Orders />
+      <Enquiries />
       <Grant />
       <Files />
       <Reviews />
@@ -203,6 +204,31 @@ function Reviews() {
               <button onClick={() => toggle(t.id, !t.published)} className={`${btnGhost} px-4 py-2`}>{t.published ? "Hide" : "Publish"}</button>
               <button onClick={() => remove(t.id)} className={`${btnGhost} px-4 py-2`}>Delete</button>
             </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Enquiries() {
+  const { data: list = [] } = useQuery({
+    queryKey: ["enquiries"],
+    queryFn: async () => (await supabase.from("enquiries").select("*").order("created_at", { ascending: false }).limit(100)).data ?? [],
+  });
+  return (
+    <div>
+      <h2 className="text-xl font-bold">Enquiries from the MYRA helper</h2>
+      <div className="mt-4 space-y-3">
+        {list.length === 0 && <p className="text-sm text-muted-foreground">No enquiries yet.</p>}
+        {list.map((e) => (
+          <div key={e.id} className="glass rounded-2xl p-4">
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
+              <p className="min-w-0 truncate text-sm font-semibold">{e.name} · <span className="font-normal text-muted-foreground">{e.email}</span></p>
+              <a href={`mailto:${e.email}?subject=${encodeURIComponent("Re: your MYRA enquiry")}`} className={`${btnGhost} px-4 py-2`}>Reply</a>
+            </div>
+            <p className="mt-2 whitespace-pre-wrap text-sm">{e.message}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{new Date(e.created_at).toLocaleString("en-IN")}</p>
           </div>
         ))}
       </div>

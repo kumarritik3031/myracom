@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Backdrop, Counter, CursorGlow, LiveDemo, Orb, Reveal } from "../components/fx";
+import { FAQ } from "../lib/site-knowledge";
 import { Testimonials, BRAND, FEATURES, FeatureCard, PRODUCTS, Section, btnGhost, btnPrimary, meta } from "../components/site";
 
 export const Route = createFileRoute("/")({
@@ -7,14 +8,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const FAQ = [
-  ["Which platforms are supported?", "Nova runs on Windows 10 and 11. MYRA runs on Android 8.0 and newer."],
-  ["How do I pay?", "UPI, cards and netbanking through a secure checkout."],
-  ["Where do I find my key after buying?", "It appears the moment payment succeeds, and it is also sent to your email."],
-  ["What if my payment fails?", "No money is taken for failed payments. If you were charged, contact us and we'll sort it out."],
-  ["Do I get updates?", "Yes — every future version is included with your one-time purchase."],
-  ["How do referrals work?", "Share your link; when a friend buys, you both get a reward."],
-];
 
 function Index() {
   return (

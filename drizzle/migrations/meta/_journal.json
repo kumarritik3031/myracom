@@ -22,6 +22,13 @@
       "when": 1796793116524,
       "tag": "0002_restrict_app_files_read",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796793238823,
+      "tag": "0003_create_enquiries",
+      "breakpoints": true
     }
   ]
 }

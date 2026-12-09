@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { Header, Footer } from "../components/site";
+import { MyraHelper } from "../components/helper";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -130,6 +131,7 @@ function RootComponent() {
       <Header />
       <main><Outlet /></main>
       <Footer />
+      <MyraHelper />
     </QueryClientProvider>
   );
 }

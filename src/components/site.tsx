@@ -67,8 +67,10 @@ export function Footer() {
     <footer className="mt-24 border-t border-border">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 text-sm text-muted-foreground sm:flex-row sm:justify-between">
         <p>© {BRAND}. AI assistants for your PC and phone.</p>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-4">
           {nav.map((n) => <Link key={n.to} to={n.to} className="hover:text-foreground">{n.label}</Link>)}
+          <Link to="/privacy" className="hover:text-foreground">Privacy</Link>
+          <Link to="/terms" className="hover:text-foreground">Terms</Link>
         </div>
       </div>
     </footer>
@@ -111,5 +113,26 @@ export function FeatureCard({ t, d, tag }: { t: string; d: string; tag?: string 
       <h3 className="mt-4 text-lg font-semibold">{t}</h3>
       <p className="mt-2 text-sm text-muted-foreground">{d}</p>
     </div>
+  );
+}
+
+export function Testimonials() {
+  const [list, setList] = useState<{ id: string; name: string; role: string | null; quote: string; rating: number }[]>([]);
+  useEffect(() => {
+    supabase.from("testimonials").select("id,name,role,quote,rating").eq("published", true).order("created_at", { ascending: false }).limit(6).then(({ data }) => setList(data ?? []));
+  }, []);
+  if (list.length === 0) return null;
+  return (
+    <Section eyebrow="Reviews" title="What our users say">
+      <div className="grid gap-4 md:grid-cols-3">
+        {list.map((t) => (
+          <figure key={t.id} className="glass rounded-2xl p-6">
+            <p className="text-accent" aria-label={`${t.rating} out of 5 stars`}>{"★".repeat(t.rating)}</p>
+            <blockquote className="mt-3 text-sm">“{t.quote}”</blockquote>
+            <figcaption className="mt-4 text-sm font-semibold">{t.name}{t.role && <span className="font-normal text-muted-foreground"> · {t.role}</span>}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </Section>
   );
 }

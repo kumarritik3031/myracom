@@ -26,6 +26,11 @@ function Dashboard() {
     },
   });
 
+  const { data: isAdmin } = useQuery({
+    queryKey: ["is-admin", user?.id],
+    enabled: !!user,
+    queryFn: async () => !!(await supabase.rpc("has_role", { _user_id: user!.id, _role: "admin" })).data,
+  });
   const md = user?.user_metadata ?? {};
   const name: string = md["full_name"] ?? md["name"] ?? user?.email?.split("@")[0] ?? "there";
   const avatar: string | undefined = md["avatar_url"] ?? md["picture"];
@@ -55,7 +60,10 @@ function Dashboard() {
             <p className="truncate text-xs text-muted-foreground">{user?.email}</p>
           </div>
         </div>
-        <button onClick={signOut} className={btnGhost}>Sign out</button>
+        <div className="flex shrink-0 gap-2">
+          {isAdmin && <Link to="/admin" className={btnPrimary}>Admin panel</Link>}
+          <button onClick={signOut} className={btnGhost}>Sign out</button>
+        </div>
       </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-3">

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Backdrop, Counter, CursorGlow, LiveDemo, Orb, Reveal } from "../components/fx";
-import { BRAND, FEATURES, FeatureCard, PRODUCTS, Section, btnGhost, btnPrimary, meta } from "../components/site";
+import { Testimonials, BRAND, FEATURES, FeatureCard, PRODUCTS, Section, btnGhost, btnPrimary, meta } from "../components/site";
 
 export const Route = createFileRoute("/")({
   head: () => meta("AI assistants for your PC and phone", "Nova for Windows and MYRA for Android. Voice control, automation and smart answers. Pay once, lifetime updates."),
@@ -87,6 +87,8 @@ function Index() {
           <Link to="/pricing" className={btnGhost}>See pricing</Link>
         </div>
       </Section>
+
+      <Testimonials />
 
       <Section eyebrow="Frequently asked" title="Questions & Answers">
         <div className="grid gap-3">

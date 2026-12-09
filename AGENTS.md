@@ -32,3 +32,5 @@ use the editor.
 ## Project rules
 - Orders/licenses live in public.orders; only server code (service role) creates or marks orders paid — users can only read their own rows, so license keys can't be forged.
 - Signed-in pages live under src/routes/_authenticated/ (client-only gate) — session is in browser storage.
+- Admin = has_role(uid,'admin') in public.user_roles; admin-only privileged work (listing all users, granting licenses) goes through src/lib/admin.functions.ts server fns that re-check the role.
+- App installers live in private bucket app-files under <product_id>/...; storage RLS lets only paid owners of that product (or admins) read them, via signed URLs.
